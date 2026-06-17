@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Burnout and anxiety share almost identical symptoms — but they need entirely different treatments. Here's how to finally tell them apart.">
+<title>Burnout vs Anxiety: What's Actually Causing Your Symptoms?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ─── RESET & BASE ─────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #f8f7f4;
+    color: #2c3340;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ─── TOKEN SYSTEM ──────────────────────────────────── */
+  :root {
+    --navy:      #1a2744;
+    --slate:     #4a5568;
+    --body-bg:   #f8f7f4;
+    --white:     #ffffff;
+    --sage:      #e8f0eb;
+    --sage-mid:  #c5daca;
+    --teal:      #2d7d7d;
+    --teal-lt:   #e4f0f0;
+    --blush:     #fdf0ee;
+    --blush-mid: #f5c9c1;
+    --border:    #e2e0db;
+    --text-muted:#6b7280;
+    --radius:    10px;
+    --max-w:     740px;
+    --wide-w:    1060px;
+  }
+
+  /* ─── TYPOGRAPHY ────────────────────────────────────── */
+  .serif { font-family: 'DM Serif Display', Georgia, serif; }
+  h1, h2, h3 { font-family: 'DM Serif Display', Georgia, serif; line-height: 1.2; color: var(--navy); }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); }
+  h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 1rem; }
+  h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); margin-bottom: .6rem; }
+  p  { margin-bottom: 1.15rem; color: var(--slate); font-size: 1.03rem; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--navy); font-weight: 600; }
+
+  /* ─── LAYOUT UTILITIES ──────────────────────────────── */
+  .container  { max-width: var(--max-w);  margin: 0 auto; padding: 0 1.5rem; }
+  .wide       { max-width: var(--wide-w); margin: 0 auto; padding: 0 1.5rem; }
+  .section    { padding: 4rem 0; }
+  .section--lg{ padding: 5rem 0; }
+  .divider    { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ─── TOP BAR ───────────────────────────────────────── */
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,.65);
+    font-size: .78rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .55rem 1.5rem;
+    text-align: center;
+  }
+  .topbar span { color: #a8c5c5; font-weight: 600; }
+
+  /* ─── HEADER / HERO ─────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 4rem 1.5rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    display: block;
+    height: 48px;
+    background: var(--body-bg);
+    clip-path: ellipse(54% 100% at 50% 100%);
+    margin-top: 3.5rem;
+  }
+  .hero-inner { max-width: var(--max-w); margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .78rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #a8c5c5;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 22px; height: 2px;
+    background: var(--teal);
+  }
+  .hero h1 { color: var(--white); margin-bottom: 1.25rem; }
+  .hero h1 em { font-style: italic; color: #a8c5c5; }
+  .hero-lead {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.75);
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding-bottom: 3rem;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 1.5rem;
+  }
+  .meta-tag {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.7);
+    padding: .3rem .8rem;
+    border-radius: 20px;
+  }
+  .meta-read {
+    font-size: .82rem;
+    color: rgba(255,255,255,.5);
+  }
+
+  /* ─── INTRO ─────────────────────────────────────────── */
+  .intro-section { padding: 3rem 0 2rem; }
+  .intro-section .lede {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--navy);
+    border-left: 3px solid var(--teal);
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── INSIGHT CALLOUT ───────────────────────────────── */
+  .callout {
+    background: var(--teal-lt);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+  }
+  .callout-label {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: .4rem;
+  }
+  .callout p { color: var(--navy); font-size: .97rem; margin: 0; }
+
+  .callout--blush {
+    background: var(--blush);
+    border-left-color: #c0645a;
+  }
+  .callout--blush .callout-label { color: #c0645a; }
+
+  /* ─── SECTION HEADER ────────────────────────────────── */
+  .section-label {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: .5rem;
+  }
+
+  /* ─── DUAL SIGNAL CARDS (signature element) ─────────── */
+  .signal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin: 2.5rem 0;
+  }
+  .signal-card {
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .signal-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    opacity: .07;
+  }
+  .signal-card--burnout {
+    background: var(--sage);
+    border: 1px solid var(--sage-mid);
+  }
+  .signal-card--burnout::before { background: #2d7d7d; }
+  .signal-card--anxiety {
+    background: var(--blush);
+    border: 1px solid var(--blush-mid);
+  }
+  .signal-card--anxiety::before { background: #c0645a; }
+
+  .signal-badge {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: .25rem .75rem;
+    margin-bottom: 1rem;
+  }
+  .signal-card--burnout .signal-badge { background: var(--sage-mid); color: #1a4a3a; }
+  .signal-card--anxiety .signal-badge  { background: var(--blush-mid); color: #7a2a22; }
+
+  .signal-card h3 { font-size: 1.15rem; margin-bottom: .85rem; }
+  .signal-card--burnout h3 { color: #1a4a3a; }
+  .signal-card--anxiety h3  { color: #7a2a22; }
+
+  .signal-list { list-style: none; }
+  .signal-list li {
+    font-size: .9rem;
+    color: var(--slate);
+    padding: .3rem 0;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+  .signal-list li:last-child { border-bottom: none; }
+  .signal-list li::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: .45rem;
+    flex-shrink: 0;
+  }
+  .signal-card--burnout .signal-list li::before { background: var(--teal); }
+  .signal-card--anxiety  .signal-list li::before { background: #c0645a; }
+
+  /* ─── PULL QUOTE ─────────────────────────────────────── */
+  .pull-quote {
+    padding: 2.5rem 0;
+    text-align: center;
+  }
+  .pull-quote blockquote {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    color: var(--navy);
+    line-height: 1.4;
+    max-width: 580px;
+    margin: 0 auto 1rem;
+    position: relative;
+  }
+  .pull-quote blockquote::before {
+    content: '\201C';
+    font-size: 5rem;
+    color: var(--teal);
+    opacity: .25;
+    position: absolute;
+    top: -1.5rem; left: -1rem;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  .pull-quote cite {
+    font-size: .82rem;
+    color: var(--text-muted);
+    font-style: normal;
+    letter-spacing: .06em;
+  }
+
+  /* ─── CASE STUDY CARD ────────────────────────────────── */
+  .case-study {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+  .case-study-tag {
+    position: absolute;
+    top: -12px; left: 1.5rem;
+    background: var(--navy);
+    color: var(--white);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .25rem .8rem;
+    border-radius: 20px;
+  }
+  .case-study-body { font-size: .97rem; color: var(--slate); }
+  .case-study-outcome {
+    margin-top: 1.25rem;
+    background: var(--sage);
+    border-radius: calc(var(--radius) - 2px);
+    padding: .9rem 1.1rem;
+    font-size: .9rem;
+    color: #1a4a3a;
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+  }
+  .case-study-outcome::before {
+    content: '→';
+    font-weight: 700;
+    color: var(--teal);
+    flex-shrink: 0;
+    margin-top: .05rem;
+  }
+
+  /* ─── OVERLAP ZONE ───────────────────────────────────── */
+  .overlap-section { background: var(--navy); color: var(--white); }
+  .overlap-section h2 { color: var(--white); }
+  .overlap-section p { color: rgba(255,255,255,.75); }
+  .overlap-section .section-label { color: #a8c5c5; }
+  .overlap-highlight {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-left: 3px solid #a8c5c5;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+  .overlap-highlight p { color: rgba(255,255,255,.85); font-style: italic; font-size: 1.05rem; }
+
+  /* ─── DIAGNOSTIC TEST ────────────────────────────────── */
+  .diag-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+  .diag-question {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+  }
+  .diag-answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .diag-answer {
+    border-radius: calc(var(--radius) - 2px);
+    padding: 1rem 1.1rem;
+    font-size: .9rem;
+  }
+  .diag-answer strong {
+    display: block;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: .35rem;
+  }
+  .diag-answer--yes { background: var(--sage); color: #1a4a3a; }
+  .diag-answer--yes strong { color: var(--teal); }
+  .diag-answer--no  { background: var(--blush); color: #7a2a22; }
+  .diag-answer--no strong  { color: #c0645a; }
+
+  /* ─── COMPARISON TABLE ───────────────────────────────── */
+  .table-wrap { overflow-x: auto; margin: 2rem 0; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+    min-width: 520px;
+  }
+  thead tr { background: var(--navy); }
+  thead th {
+    padding: .85rem 1.1rem;
+    text-align: left;
+    font-weight: 600;
+    color: rgba(255,255,255,.9);
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  thead th:first-child { border-radius: var(--radius) 0 0 0; }
+  thead th:last-child  { border-radius: 0 var(--radius) 0 0; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
+  tbody tr:hover { background: var(--sage); }
+  tbody tr:last-child { border-bottom: none; }
+  td { padding: .8rem 1.1rem; color: var(--slate); vertical-align: top; }
+  td:first-child { font-weight: 600; color: var(--navy); font-size: .85rem; }
+  td.burnout-col { color: #1a4a3a; }
+  td.anxiety-col { color: #7a2a22; }
+
+  /* ─── TREATMENT SECTION ──────────────────────────────── */
+  .treatment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .treatment-card {
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .treatment-card--burnout { background: var(--sage); border-color: var(--sage-mid); }
+  .treatment-card--anxiety  { background: var(--blush); border-color: var(--blush-mid); }
+  .treatment-card h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+  .treatment-card--burnout h3 { color: #1a4a3a; }
+  .treatment-card--anxiety  h3 { color: #7a2a22; }
+  .treatment-list { list-style: none; }
+  .treatment-list li {
+    font-size: .9rem;
+    color: var(--slate);
+    padding: .35rem 0;
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .treatment-list li:last-child { border-bottom: none; }
+  .treatment-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    font-size: .8rem;
+  }
+  .treatment-card--burnout .treatment-list li::before { color: var(--teal); }
+  .treatment-card--anxiety  .treatment-list li::before { color: #c0645a; }
+
+  /* ─── PERSONAL STORY ─────────────────────────────────── */
+  .story-section {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .story-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+  .story-number {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 6rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+
+  /* ─── TOOLS MENTION ──────────────────────────────────── */
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 1.5rem 0;
+  }
+  .tool-chip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: .35rem 1rem;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--navy);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .tool-chip:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px var(--teal-lt);
+  }
+
+  /* ─── BOTTOM LINE SECTION ────────────────────────────── */
+  .bottom-line {
+    background: var(--teal);
+    color: var(--white);
+  }
+  .bottom-line h2 { color: var(--white); }
+  .bottom-line p  { color: rgba(255,255,255,.82); }
+  .bottom-line .lede-bottom {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--white);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .cta-box {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin-top: 2rem;
+  }
+  .cta-box p { color: rgba(255,255,255,.85); font-size: .97rem; }
+
+  /* ─── DISCLAIMER ─────────────────────────────────────── */
+  .disclaimer {
+    background: var(--body-bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .disclaimer p {
+    font-size: .8rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  footer p {
+    font-size: .78rem;
+    color: rgba(255,255,255,.35);
+    margin: 0;
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 680px) {
+    .signal-grid, .diag-answers, .treatment-grid { grid-template-columns: 1fr; }
+    .hero::after { height: 32px; }
+    h1 { font-size: 1.8rem; }
+    .section, .section--lg { padding: 2.75rem 0; }
+    .story-number { font-size: 4rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 2.5rem 1.25rem 0; }
+    .container, .wide { padding: 0 1.1rem; }
+    .case-study, .diag-card { padding: 1.5rem; }
+  }
+
+  /* ─── REDUCED MOTION ─────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  Mental Health &nbsp;·&nbsp; <span>Clinical Insight Series</span> &nbsp;·&nbsp; Reviewed by Mental Health Professionals
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Mental Health</div>
+    <h1>Burnout vs Anxiety:<br><em>What's Actually Causing Your Symptoms?</em></h1>
+    <p class="hero-lead">They look nearly identical on the surface. But they have different roots, different timelines — and they need completely different treatments. Getting this wrong doesn't just slow your recovery. It actively makes things worse.</p>
+    <div class="hero-meta">
+      <span class="meta-tag">Burnout</span>
+      <span class="meta-tag">Anxiety</span>
+      <span class="meta-tag">Mental Health</span>
+      <span class="meta-read">8 min read &nbsp;·&nbsp; Evidence-based</span>
+    </div>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro-section">
+  <div class="container">
+    <p class="lede">You wake up exhausted. Your chest feels tight. You dread the day before it even starts. Professionals at practices specializing in boca raton psychiatry see this confusion play out every single week — and most people misread the signals and treat the wrong thing entirely.</p>
+    <p>Both burnout and anxiety cause fatigue, irritability, poor sleep, and difficulty concentrating. Both can make you cancel plans, underperform at work, and feel disconnected from people you love. So why would anyone expect patients to tell them apart on their own?</p>
+
+    <div class="callout">
+      <div class="callout-label">Research Note</div>
+      <p>A 2019 study in the <em>Journal of Nervous and Mental Disease</em> found that burnout and generalized anxiety disorder share overlapping neurobiological profiles — particularly around cortisol dysregulation and amygdala reactivity. The overlap is real. But that doesn't mean they're the same thing.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHAT IS BURNOUT -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Understanding Burnout</div>
+    <h2>What Burnout Actually Is</h2>
+    <p>Burnout is a state of chronic depletion caused by prolonged exposure to unrelenting demands. The World Health Organization officially classified it as an occupational phenomenon in 2019 under ICD-11. Notice the word "occupational." Burnout is rooted in <strong>external circumstance</strong>.</p>
+    <p>Think of burnout like a phone battery that never gets charged. You keep using it. You ignore the low-battery warning. Eventually, it dies. The phone is not broken. It just has nothing left.</p>
+    <p>The three hallmarks of burnout are exhaustion, cynicism (or emotional detachment), and a sense of reduced personal efficacy. You stop caring not because you want to, but because you have genuinely run out of care to give.</p>
+  </div>
+</section>
+
+<!-- SIGNAL CARDS -->
+<div class="wide">
+  <div class="container" style="max-width: var(--wide-w); padding: 0 1.5rem;">
+    <div class="signal-grid">
+      <div class="signal-card signal-card--burnout">
+        <span class="signal-badge">Burnout Signals</span>
+        <h3>You're depleted, not afraid</h3>
+        <ul class="signal-list">
+          <li>Symptoms ease during genuine vacations or time away from work</li>
+          <li>Emotional numbness rather than racing thoughts</li>
+          <li>Dreading specific roles or environments, not life in general</li>
+          <li>Physical exhaustion that sleep does not fix</li>
+          <li>Reduced productivity despite normal or increased hours</li>
+        </ul>
+      </div>
+      <div class="signal-card signal-card--anxiety">
+        <span class="signal-badge">Anxiety Signals</span>
+        <h3>You're on alert, not empty</h3>
+        <ul class="signal-list">
+          <li>Worrying about things outside work: health, relationships, future</li>
+          <li>Physical symptoms without clear triggers: racing heart, stomach issues</li>
+          <li>Difficulty relaxing even in safe, pleasant environments</li>
+          <li>Mental loops and catastrophic thinking</li>
+          <li>Waking at 3 a.m. with a racing mind</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="margin-top: 1rem;">
+
+<!-- WHAT IS ANXIETY -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Understanding Anxiety</div>
+    <h2>What Anxiety Actually Is</h2>
+    <p>Anxiety is fundamentally about perceived threat. Your nervous system detects danger — real or imagined — and activates a protection response. With anxiety disorders, that alarm system gets stuck in the "on" position.</p>
+    <p>Unlike burnout, <strong>anxiety does not go away on vacation.</strong> In fact, many anxious people feel worse when they stop being busy, because stillness removes the distraction and the fear rushes in.</p>
+
+    <div class="callout callout--blush">
+      <div class="callout-label">Key Distinction</div>
+      <p>Burnout is what happens when external demands outpace resources. Anxiety is what happens when internal threat perception is chronically miscalibrated. Same symptoms, completely different engine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section style="padding: 0 0 4rem;">
+  <div class="container">
+    <div class="case-study">
+      <span class="case-study-tag">Case Study</span>
+      <p class="case-study-body">A hospital administrator came in describing what she called a "complete shutdown." She had stopped answering emails, cried in her car before shifts, and told her husband she felt like a robot. Her symptoms were textbook burnout. But she had been prescribed an SSRI for anxiety by a well-meaning physician who had never probed deeper. Three months later, she was no better.</p>
+      <div class="case-study-outcome">When her care plan shifted to include job restructuring, boundaries coaching, and targeted recovery practices, she improved significantly within six weeks. The medication wasn't wrong. The diagnosis was.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote">
+  <div class="container">
+    <blockquote>Treating burnout with anxiety medication alone is like putting a bandage on a structural crack in a wall.</blockquote>
+    <cite>— Core principle in differential mental health care</cite>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- OVERLAP ZONE -->
+<section class="section overlap-section">
+  <div class="container">
+    <div class="section-label">The Hard Part</div>
+    <h2>When Both Show Up Together</h2>
+    <p>Burnout and anxiety are not mutually exclusive. A 2021 meta-analysis in <em>Frontiers in Psychology</em> analyzing over 40,000 workers found that sustained burnout significantly elevated the risk of developing a clinical anxiety disorder. Burnout weakens the nervous system's regulatory capacity. That opens the door for anxiety to move in.</p>
+    <p>In clinical practice, the presentation looks like this: a person starts with high-functioning anxiety, pushing harder to outrun the fear. Over time, they deplete their reserves. Burnout sets in. Now they have both: the numbness of burnout layered under the hypervigilance of anxiety.</p>
+    <div class="overlap-highlight">
+      <p>They feel exhausted and wired at the same time. They cannot rest but they cannot function. They feel hollow yet panicked. If that just described your last six months — you're not going crazy. You're describing a genuine and increasingly common clinical picture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSTIC TEST -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">The Quick Self-Check</div>
+    <h2>The Diagnostic Question Most People Skip</h2>
+    <p>Before you see a professional — and you should — ask yourself one honest question:</p>
+
+    <div class="diag-card">
+      <div class="diag-question">"Do my symptoms ease when the stressor is removed, or do they follow me everywhere?"</div>
+      <div class="diag-answers">
+        <div class="diag-answer diag-answer--yes">
+          <strong>Symptoms ease with rest</strong>
+          Primary driver is likely <strong>burnout</strong>. Your system isn't broken — it's drained. Recovery focuses on systemic change and genuine restoration.
+        </div>
+        <div class="diag-answer diag-answer--no">
+          <strong>Symptoms follow you everywhere</strong>
+          Anxiety is likely the more dominant force. Stillness may make things worse. Treatment focuses on nervous system regulation and cognitive restructuring.
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size: .9rem; color: var(--text-muted);">Validated tools like the <strong>Maslach Burnout Inventory (MBI)</strong> and the <strong>GAD-7</strong> (Generalized Anxiety Disorder 7-item scale) can help give you language before you walk into a professional's office. Neither is a substitute for a full clinical evaluation.</p>
+
+    <div class="tools-row">
+      <span class="tool-chip">Maslach Burnout Inventory (MBI)</span>
+      <span class="tool-chip">GAD-7 Scale</span>
+      <span class="tool-chip">Cognitive Behavioral Therapy (CBT)</span>
+      <span class="tool-chip">Acceptance & Commitment Therapy (ACT)</span>
+      <span class="tool-chip">EMDR</span>
+      <span class="tool-chip">Somatic Therapy</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TREATMENT -->
+<section class="section">
+  <div class="wide">
+    <div class="container">
+      <div class="section-label">Treatment Directions</div>
+      <h2>Why Getting the Right Answer Matters</h2>
+      <p>Effective treatment looks fundamentally different depending on which condition you're actually dealing with — or how they're combined.</p>
+    </div>
+    <div style="max-width: var(--wide-w); margin: 0 auto; padding: 0 1.5rem;">
+      <div class="treatment-grid">
+        <div class="treatment-card treatment-card--burnout">
+          <h3>Burnout Recovery</h3>
+          <ul class="treatment-list">
+            <li>Workload reduction and role clarity</li>
+            <li>Boundaries development and enforcement</li>
+            <li>Restorative sleep practices</li>
+            <li>Meaningful social connection</li>
+            <li>Cognitive Behavioral Therapy (CBT)</li>
+            <li>Acceptance & Commitment Therapy (ACT)</li>
+            <li>Structured recovery routines</li>
+          </ul>
+        </div>
+        <div class="treatment-card treatment-card--anxiety">
+          <h3>Anxiety Treatment</h3>
+          <ul class="treatment-list">
+            <li>Nervous system regulation work</li>
+            <li>Cognitive restructuring techniques</li>
+            <li>Exposure-based therapeutic approaches</li>
+            <li>EMDR for trauma-rooted anxiety</li>
+            <li>Somatic therapy approaches</li>
+            <li>Pharmacological support when indicated</li>
+            <li>Mindfulness-based stress reduction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="margin-top: 1rem;">
+      <p style="font-size: .9rem; color: var(--text-muted);">When both are present, treatment must address both — and that requires a clinician who takes the time to disentangle the threads rather than label the whole tangle with a single diagnosis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section style="padding: 0 0 4rem;">
+  <div class="container">
+    <div class="section-label">Side-by-Side Reference</div>
+    <h2>Burnout vs Anxiety at a Glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Burnout</th>
+            <th>Anxiety</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primary cause</td>
+            <td class="burnout-col">External demands exceeding resources</td>
+            <td class="anxiety-col">Internal threat perception dysregulation</td>
+          </tr>
+          <tr>
+            <td>Emotional tone</td>
+            <td class="burnout-col">Numbness, detachment, cynicism</td>
+            <td class="anxiety-col">Fear, dread, hypervigilance</td>
+          </tr>
+          <tr>
+            <td>Response to rest</td>
+            <td class="burnout-col">Improves with genuine downtime</td>
+            <td class="anxiety-col">Often worsens in stillness</td>
+          </tr>
+          <tr>
+            <td>Physical symptoms</td>
+            <td class="burnout-col">Exhaustion, heaviness, flat affect</td>
+            <td class="anxiety-col">Racing heart, tension, GI issues</td>
+          </tr>
+          <tr>
+            <td>Mental pattern</td>
+            <td class="burnout-col">Fog, low motivation, reduced care</td>
+            <td class="anxiety-col">Racing thoughts, loops, catastrophizing</td>
+          </tr>
+          <tr>
+            <td>Onset pattern</td>
+            <td class="burnout-col">Gradual, tied to role demands</td>
+            <td class="anxiety-col">Can be sudden or longstanding</td>
+          </tr>
+          <tr>
+            <td>WHO classification</td>
+            <td class="burnout-col">Occupational phenomenon (ICD-11)</td>
+            <td class="anxiety-col">Clinical mental health disorder</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL STORY -->
+<section class="story-section">
+  <div class="story-inner">
+    <div class="story-number">→</div>
+    <div class="section-label">Personal Perspective</div>
+    <h2>What I'd Tell My Younger Self</h2>
+    <p>I spent two years convinced I was anxious when I was actually burned out, and another year certain I was burned out when anxiety had become the primary driver. I saw therapists, read every productivity book I could find, and tried every sleep supplement on the market.</p>
+    <p>What eventually helped was not any single intervention. It was finding a clinician who asked better questions.</p>
+    <p>Questions like: <em>When did you last feel like yourself? What would your ideal day look like — and what's stopping it? Do you feel this way on Sunday mornings, or only Sunday nights?</em></p>
+    <p>Those questions pointed to the real problem. Everything after that became significantly more effective.</p>
+
+    <div class="callout" style="margin-top: 1.75rem;">
+      <div class="callout-label">What to ask your provider</div>
+      <p>"Is this primarily driven by internal threat perception, or by resource depletion? And have you ruled out both — or are you treating one without assessing the other?"</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM LINE -->
+<section class="section--lg bottom-line">
+  <div class="container">
+    <div class="section-label" style="color: rgba(255,255,255,.5);">The Bottom Line</div>
+    <h2>Your Symptoms Are Real. Read Them Correctly.</h2>
+    <p class="lede-bottom">Your symptoms are not weakness. They are signals from a system that is trying to get your attention. The question is whether you are reading the right signal.</p>
+    <p>If you have been carrying these symptoms for more than a few weeks, the most important thing you can do is get a proper evaluation from a qualified mental health professional. Not a quiz. Not a podcast. A real clinician who understands the difference.</p>
+    <div class="cta-box">
+      <p><strong style="color: var(--white);">The right treatment for the right diagnosis?</strong> That changes everything. A good clinician will ask about your relationship to rest, about which environments trigger symptoms, and about when you last felt genuinely like yourself. Those questions are the ones that lead somewhere real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <p>This article is for informational purposes only and does not constitute medical advice. If you are experiencing symptoms of burnout, anxiety, or any mental health condition, please consult a licensed mental health professional. Crisis support is available 24/7 via the <strong>988 Suicide &amp; Crisis Lifeline</strong> (call or text 988).</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Clinical Insight Series &nbsp;·&nbsp; Evidence-informed mental health editorial &nbsp;·&nbsp; Not a substitute for professional care</p>
+</footer>
+
+</body>
+</html>
